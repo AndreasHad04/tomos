@@ -13,6 +13,8 @@
 | PHerc. 1455 | 896 | 15,359 | 11.4 cm |
 | PHerc. 1542 | 1,536 | 12,223 | 8.4 cm |
 
+The width in the README is the longer side of the smallest box around the roll in a slice. Only 2 in 100 slices are wider.
+
 Plane 0 is the first plane of my own volume. The team will make official volumes of these scrolls one day, and their planes will have other numbers.
 
 ## What I saw

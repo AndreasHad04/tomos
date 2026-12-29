@@ -79,7 +79,7 @@ th { color: var(--dim); }
 <li><a href="#0804/217">PHerc. 804, 10.9 cm</a>: the sheets lie across the roll, the biggest white lump sits at the edge</li>
 <li><a href="#1455/118">PHerc. 1455, 5.9 cm</a>: one dense mass with a crack through it</li></ul>
 <h2>The eight scrolls</h2>
-<div class="scroll"><table><thead><tr><th>Scroll</th><th>Height</th><th>Widest</th><th>Slices here</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Scroll</th><th>Height</th><th>Width</th><th>Slices here</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
 <h2>How I made them</h2>
 <p>The team put the raw X-ray pictures of these scrolls online in December. I turned them into volumes with <a href="https://github.com/passhatk/scrollrebuild">scrollrebuild by passhatk</a>, 7.91 &micro;m a voxel. Forrest has rebuilt 115, 803, 842, 1455 and 1542 as well, his volumes at full size are in <a href="https://dl.ash2txt.org/community-uploads/forrest/volcomp/">his folder</a>. A slice here is a mean over 8 voxels, the large view over 4, one slice every 64 planes. Rings from the scanner are taken off with their mean over all angles.</p>
 <h2>Where it falls short</h2>
@@ -153,7 +153,7 @@ function open(i, n) {
   $('view').classList.add('on');
   document.body.style.overflow = 'hidden';
   $('name').textContent = D[i].name;
-  $('fact').textContent = `${D[i].height} cm high, ${D[i].wide} cm at its widest`;
+  $('fact').textContent = `${D[i].height} cm high, ${D[i].wide} cm wide`;
   go(n);
 }
 // blue bars beside the long cut: slices where the roll is wider than my volume

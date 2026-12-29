@@ -12,7 +12,7 @@ On the page all of them run at the same scale. Click one to see it large. The ad
 
 It's good for picking a scroll, or a part of one, before anybody spends days on unrolling it: you see at once where the sheets run in clean circles and where the roll is one dense mass.
 
-| Scroll | Height | Widest | Slices |
+| Scroll | Height | Width | Slices |
 |---|---|---|---|
 | [PHerc. 115](https://andreashad04.github.io/tomos/#0115) | 10.7 cm | 6.5 cm | 212 |
 | [PHerc. 802](https://andreashad04.github.io/tomos/#0802) | 15.9 cm | 6.5 cm | 315 |
