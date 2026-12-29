@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOMOS, a look inside eight closed Herculaneum scrolls</title>
+<meta name="description" content="Of these eight closed Herculaneum scrolls the team has only put the raw X-ray pictures online. I rebuilt the volumes, so you can walk through each scroll from end to end.">
+<meta property="og:title" content="TOMOS, a look inside eight closed Herculaneum scrolls">
+<meta property="og:description" content="PHerc. 115, 802, 803, 804, 842, 1212, 1455 and 1542. Walk through each one from end to end, a slice every half millimetre.">
+<meta property="og:image" content="https://andreashad04.github.io/tomos/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://andreashad04.github.io/tomos/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23c9b48a' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23c9b48a' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root { --bg: #110f0d; --fg: #ece6da; --dim: #a59d8e; --line: #3a352c; --gold: #c9b48a; --blue: #6fb1e6; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--blue); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+header, section, footer { max-width: 1280px; margin: 0 auto; padding: 0 18px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 26px 0 6px; letter-spacing: .02em; }
+h2 { font-size: 19px; margin: 34px 0 6px; }
+p { max-width: 74ch; margin: 6px 0 12px; }
+.dim { color: var(--dim); }
+#grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+@media (max-width: 760px) { #grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } h1 { font-size: 24px; } }
+.tile { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: #000; color: var(--fg); font: inherit; text-align: left; cursor: pointer; overflow: hidden; }
+.tile:hover { border-color: var(--gold); }
+.tile i { display: block; aspect-ratio: 1; background-size: 800% 600%; }
+.tile span { display: block; padding: 6px 9px 8px; background: #1a1714; font-size: 13px; line-height: 1.35; }
+.tile b { font-size: 15px; }
+#walk { display: flex; align-items: center; gap: 12px; margin: 12px 0 4px; }
+button.k { min-width: 40px; height: 36px; padding: 0 11px; border: 1px solid var(--line); border-radius: 6px; background: #1a1714; color: var(--fg); font: inherit; cursor: pointer; }
+button.k:hover { border-color: var(--gold); }
+input[type=range] { flex: 1; accent-color: var(--gold); height: 30px; min-width: 60px; }
+#view { position: fixed; inset: 0; display: none; grid-template: auto 1fr auto / auto 1fr; background: #000; z-index: 5; }
+#view.on { display: grid; }
+#head, #foot { grid-column: 1 / 3; display: flex; align-items: center; gap: 8px; padding: 7px 10px; background: #1a1714; flex-wrap: wrap; }
+#head b { font-size: 17px; }
+#head .sp { flex: 1; }
+#side { position: relative; width: clamp(46px, 13vw, 190px); overflow: hidden; border-right: 1px solid var(--line); cursor: ns-resize; touch-action: none; }
+#side img { width: 100%; height: 100%; object-fit: fill; display: block; pointer-events: none; }
+#mark { position: absolute; left: 0; right: 0; height: 2px; background: var(--gold); pointer-events: none; }
+#cv { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+#pane { position: relative; min-width: 0; min-height: 0; }
+#say { white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { #say { flex-basis: 100%; white-space: normal; } .wide { display: none; } }
+table { border-collapse: collapse; margin: 8px 0 14px; font-variant-numeric: tabular-nums; }
+td, th { text-align: left; padding: 4px 18px 4px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+th { color: var(--dim); }
+.scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<header>
+<h1>TOMOS, a look inside eight closed scrolls</h1>
+<p>Of these eight Herculaneum scrolls the team has only put the raw X-ray pictures online. I rebuilt the volumes from them, so you can walk through each scroll from end to end. All eight are drawn to the same scale. Click one to see it large.</p>
+<div id="walk"><button class="k" id="play" aria-label="play or stop">stop</button><input type="range" id="all" min="0" max="1000" value="0" aria-label="move through all eight scrolls"></div>
+<div id="grid"></div>
+</header>
+<section>
+<h2>What you see</h2>
+<p>Each picture is a cut straight through the closed roll. The thin lines are the sheets of papyrus, seen from their edge, wound around the core. Dark gaps are air, white spots are sand, stone or something else that is denser than papyrus. The band around some of the scrolls is the case it lay in during the scan.</p>
+<h2>The eight scrolls</h2>
+<div class="scroll"><table><thead><tr><th>Scroll</th><th>Height</th><th>Widest</th><th>Slices here</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2>How I made them</h2>
+<p>The team put the raw X-ray pictures of these scrolls online in December. I turned them into volumes with <a href="https://github.com/passhatk/scrollrebuild">scrollrebuild by passhatk</a>, 7.91 &micro;m a voxel. Forrest has rebuilt 115, 803, 842, 1455 and 1542 as well, his volumes at full size are in <a href="https://dl.ash2txt.org/community-uploads/forrest/volcomp/">his folder</a>. A slice here is a mean over 8 voxels, the large view over 4, one slice every 64 planes. Rings from the scanner are taken off with their mean over all angles.</p>
+<h2>Where it falls short</h2>
+<p>This is a look, not a finished reconstruction. In places the roll touches the edge of my volume, so a millimetre or two may be missing there. The light band with small round holes beside some of the rolls is the holder they were scanned in. Faint rings are left in places, and in the densest parts the sheets run into each other. The volumes themselves are 100 to 250 GB each and are not part of this release.</p>
+</section>
+<footer><p class="dim">Pictures CC BY-NC 4.0, scan data from the <a href="https://scrollprize.org">Vesuvius Challenge</a>. <a href="https://github.com/AndreasHad04/tomos">Notes and scripts</a>. The scrolls I unrolled so far: <a href="https://andreashad04.github.io/voluta/">VOLUTA</a>.</p></footer>
+
+<div id="view" role="dialog" aria-label="one scroll">
+<div id="head"><b id="name"></b><span id="fact" class="dim wide"></span><span class="sp"></span><button class="k" id="prev" aria-label="scroll before">&larr;</button><button class="k" id="next" aria-label="next scroll">&rarr;</button><button class="k" id="minus" aria-label="smaller">&minus;</button><button class="k" id="plus" aria-label="larger">+</button><button class="k" id="link">copy link</button><button class="k" id="close">close</button></div>
+<div id="side"><img id="long" alt=""><div id="mark"></div></div>
+<div id="pane"><canvas id="cv"></canvas></div>
+<div id="foot"><button class="k" id="up" aria-label="one slice back">&uarr;</button><input type="range" id="one" min="0" value="0" aria-label="move through this scroll"><button class="k" id="down" aria-label="one slice on">&darr;</button><span id="say"></span></div>
+</div>
+
+<script>
+const D = [{"id":"0115","name":"PHerc. 115","n":212,"step":0.506,"height":"10.7","wide":"6.5","w":1024,"h":1024,"px":63.28,"z0":768,"more":""},{"id":"0802","name":"PHerc. 802","n":315,"step":0.506,"height":"15.9","wide":"6.5","w":960,"h":1024,"px":63.28,"z0":1152,"more":""},{"id":"0803","name":"PHerc. 803","n":292,"step":0.506,"height":"14.8","wide":"6.6","w":1001,"h":1024,"px":63.28,"z0":512,"more":""},{"id":"0804","name":"PHerc. 804","n":304,"step":0.506,"height":"15.4","wide":"6.7","w":1024,"h":1024,"px":63.28,"z0":512,"more":""},{"id":"0842","name":"PHerc. 842","n":168,"step":0.506,"height":"8.5","wide":"5.2","w":868,"h":876,"px":63.28,"z0":256,"more":"<a href=\"https://andreashad04.github.io/voluta-pherc0842/\">unrolled, with ink<\/a>"},{"id":"1212","name":"PHerc. 1212","n":332,"step":0.506,"height":"16.8","wide":"5.1","w":924,"h":1015,"px":63.28,"z0":1536,"more":""},{"id":"1455","name":"PHerc. 1455","n":226,"step":0.506,"height":"11.4","wide":"6.2","w":980,"h":1024,"px":63.28,"z0":896,"more":""},{"id":"1542","name":"PHerc. 1542","n":167,"step":0.506,"height":"8.4","wide":"6.3","w":992,"h":1024,"px":63.28,"z0":1536,"more":""}];
+const COLS = 8, ROWS = 6, $ = id => document.getElementById(id);
+const comma = n => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ',');
+
+// the eight tiles: one picture with all frames for each scroll, moved by its position
+for (const [i, s] of D.entries()) {
+  const t = document.createElement('button');
+  t.className = 'tile';
+  t.innerHTML = `<i style="background-image:url(${s.id}/tile.webp)"></i><span><b>${s.name}</b><br><span class="dim" style="padding:0;background:none">${s.height} cm high, ${s.wide} cm wide</span></span>`;
+  t.onclick = () => open(i, Math.round(at / 1000 * (s.n - 1)));
+  $('grid').append(t);
+  s.tile = t.firstChild;
+  const r = $('rows').insertRow();
+  r.innerHTML = `<td><a href="#${s.id}">${s.name}</a></td><td>${s.height} cm</td><td>${s.wide} cm</td><td>${s.n}</td><td>${s.more || ''}</td>`;
+}
+let at = 0, dir = 1, run = !matchMedia('(prefers-reduced-motion: reduce)').matches, last = 0;
+function show() {
+  const f = Math.min(COLS * ROWS - 1, Math.floor(at / 1000 * COLS * ROWS)), x = f % COLS, y = Math.floor(f / COLS);
+  for (const s of D) s.tile.style.backgroundPosition = `${x * 100 / (COLS - 1)}% ${y * 100 / (ROWS - 1)}%`;
+  $('all').value = at;
+}
+function step(t) {
+  if (run && cur < 0 && !document.hidden) {
+    at += dir * Math.min(t - last, 100) / 14;
+    if (at >= 1000) { at = 1000; dir = -1; }
+    if (at <= 0) { at = 0; dir = 1; }
+    show();
+  }
+  last = t;
+  requestAnimationFrame(step);
+}
+$('all').oninput = e => { run = false; $('play').textContent = 'play'; at = +e.target.value; show(); };
+$('play').onclick = () => { run = !run; $('play').textContent = run ? 'stop' : 'play'; };
+if (!run) $('play').textContent = 'play';
+
+// one scroll, large. the light picture comes first, the fine one when the hand rests
+let cur = -1, k = 0, zoom = 1, ox = 0, oy = 0, timer = 0;
+const cv = $('cv'), g = cv.getContext('2d'), store = new Map();
+function get(p, done) {
+  let m = store.get(p);
+  if (m) { store.delete(p); store.set(p, m); }
+  else {
+    m = new Image();
+    m.src = p;
+    store.set(p, m);
+    if (store.size > 90) store.delete(store.keys().next().value);
+  }
+  if (done) m.complete && m.naturalWidth ? done() : m.addEventListener('load', done, {once: true});
+  return m;
+}
+// the fine pictures lie in a repository of their own, one site holds at most 1 GB
+const file = (i, n, d) => (d === 'b' ? `../tomos-large/${D[i].id}/` : `${D[i].id}/s/`) + String(n).padStart(4, '0') + (d === 'b' ? '.avif' : '.webp');
+function open(i, n) {
+  if (i !== cur) { zoom = 1; ox = oy = 0; $('long').src = `${D[i].id}/long.webp`; $('one').max = D[i].n - 1; }
+  cur = i;
+  $('view').classList.add('on');
+  document.body.style.overflow = 'hidden';
+  $('name').textContent = D[i].name;
+  $('fact').textContent = `${D[i].height} cm high, ${D[i].wide} cm at its widest`;
+  go(n);
+}
+function shut() {
+  cur = -1;
+  $('view').classList.remove('on');
+  document.body.style.overflow = '';
+  history.replaceState(null, '', location.pathname);
+}
+function go(n) {
+  const s = D[cur];
+  k = Math.max(0, Math.min(s.n - 1, n));
+  $('one').value = k;
+  $('mark').style.top = `calc(${(k + .5) / s.n * 100}% - 1px)`;
+  $('say').textContent = `slice ${k + 1} of ${s.n}, ${(k * s.step / 10).toFixed(2)} cm from the first one, plane ${comma(s.z0 + k * 64)} of the volume`;
+  history.replaceState(null, '', `#${s.id}/${k + 1}`);
+  const i = cur, n0 = k;
+  get(file(i, k, 's'), () => { if (i === cur && n0 === k) draw(); });
+  for (const q of [1, -1, 2, -2, 3]) if (k + q >= 0 && k + q < s.n) get(file(i, k + q, 's'));
+  clearTimeout(timer);
+  timer = setTimeout(() => get(file(i, n0, 'b'), () => { if (i === cur && n0 === k) draw(); }), 140);
+}
+function draw() {
+  const s = D[cur], r = devicePixelRatio || 1, W = $('pane').clientWidth, H = $('pane').clientHeight;
+  if (cv.width !== Math.round(W * r) || cv.height !== Math.round(H * r)) { cv.width = Math.round(W * r); cv.height = Math.round(H * r); }
+  const b = store.get(file(cur, k, 'b')), l = store.get(file(cur, k, 's')), m = b && b.complete && b.naturalWidth ? b : l;
+  if (!m || !m.complete || !m.naturalWidth) return;
+  const f = Math.min(W / s.w, H / s.h) * zoom;
+  const lx = Math.max(0, (s.w * f - W) / 2), ly = Math.max(0, (s.h * f - H) / 2);
+  ox = Math.max(-lx, Math.min(lx, ox));
+  oy = Math.max(-ly, Math.min(ly, oy));
+  g.setTransform(r, 0, 0, r, 0, 0);
+  g.fillStyle = '#000';
+  g.fillRect(0, 0, W, H);
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(m, W / 2 + ox - s.w * f / 2, H / 2 + oy - s.h * f / 2, s.w * f, s.h * f);
+  const mm = f / (s.px / 1000), len = [20, 10, 5, 2, 1, .5].find(v => v * mm < W / 4) || .5;
+  g.fillStyle = '#c9b48a';
+  g.fillRect(W - 16 - len * mm, H - 18, len * mm, 3);
+  g.font = '13px -apple-system, "Segoe UI", Roboto, sans-serif';
+  g.textAlign = 'right';
+  g.fillText(len >= 10 ? len / 10 + ' cm' : len + ' mm', W - 16, H - 25);
+}
+function scale(q, x, y) {
+  const W = $('pane').clientWidth, H = $('pane').clientHeight, z = Math.max(1, Math.min(12, zoom * q));
+  x = x === undefined ? 0 : x - W / 2;
+  y = y === undefined ? 0 : y - H / 2;
+  ox = x - (x - ox) * z / zoom;
+  oy = y - (y - oy) * z / zoom;
+  zoom = z;
+  draw();
+}
+$('one').oninput = e => go(+e.target.value);
+$('up').onclick = () => go(k - 1);
+$('down').onclick = () => go(k + 1);
+$('plus').onclick = () => scale(1.5);
+$('minus').onclick = () => scale(1 / 1.5);
+$('close').onclick = shut;
+$('prev').onclick = () => turn(-1);
+$('next').onclick = () => turn(1);
+function turn(q) { const p = k / (D[cur].n - 1), i = (cur + q + D.length) % D.length; open(i, Math.round(p * (D[i].n - 1))); }
+$('link').onclick = async () => {
+  try { await navigator.clipboard.writeText(location.href); $('link').textContent = 'copied'; }
+  catch (e) { $('link').textContent = 'see address'; }
+  setTimeout(() => $('link').textContent = 'copy link', 1500);
+};
+let roll = 0;
+$('pane').addEventListener('wheel', e => {
+  e.preventDefault();
+  const c = $('pane').getBoundingClientRect();
+  if (e.ctrlKey || e.metaKey) return scale(Math.exp(-e.deltaY / 120), e.clientX - c.left, e.clientY - c.top);
+  roll += e.deltaMode ? e.deltaY * 30 : e.deltaY;
+  const n = Math.trunc(roll / 30);
+  if (n) { roll -= n * 30; go(k + n); }
+}, {passive: false});
+const P = new Map();
+let gap = 0;
+cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]); gap = 0; };
+cv.onpointermove = e => {
+  const p = P.get(e.pointerId);
+  if (!p) return;
+  if (P.size === 1) { ox += e.clientX - p[0]; oy += e.clientY - p[1]; }
+  P.set(e.pointerId, [e.clientX, e.clientY]);
+  if (P.size === 2) {
+    const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), c = $('pane').getBoundingClientRect();
+    if (gap) scale(d / gap, (a[0] + b[0]) / 2 - c.left, (a[1] + b[1]) / 2 - c.top);
+    gap = d;
+  }
+  draw();
+};
+cv.onpointerup = cv.onpointercancel = e => { P.delete(e.pointerId); gap = 0; };
+cv.ondblclick = e => { const c = $('pane').getBoundingClientRect(); scale(2, e.clientX - c.left, e.clientY - c.top); };
+const side = e => { const c = $('side').getBoundingClientRect(); go(Math.floor((e.clientY - c.top) / c.height * D[cur].n)); };
+$('side').onpointerdown = e => { $('side').setPointerCapture(e.pointerId); side(e); };
+$('side').onpointermove = e => { if (e.buttons) side(e); };
+addEventListener('resize', () => cur >= 0 && draw());
+addEventListener('keydown', e => {
+  if (cur < 0) return;
+  const n = {ArrowUp: -1, ArrowDown: 1, PageUp: -10, PageDown: 10, Home: -1e6, End: 1e6}[e.key];
+  if (n) { e.preventDefault(); go(k + n); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); turn(-1); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); turn(1); }
+  else if (e.key === '+' || e.key === '=') scale(1.5);
+  else if (e.key === '-') scale(1 / 1.5);
+  else if (e.key === 'Escape') shut();
+});
+function here() {
+  const m = location.hash.match(/^#([\w-]+)(?:\/(\d+))?/), i = m ? D.findIndex(s => s.id === m[1]) : -1;
+  if (i >= 0) open(i, m[2] ? m[2] - 1 : Math.floor(D[i].n / 2));
+}
+addEventListener('hashchange', here);
+show();
+here();
+requestAnimationFrame(step);
+</script>
+</body>
+</html>
