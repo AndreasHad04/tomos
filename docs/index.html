@@ -43,6 +43,10 @@ input[type=range] { flex: 1; accent-color: var(--gold); height: 30px; min-width:
 #head .sp { flex: 1; }
 #side { position: relative; width: clamp(46px, 13vw, 190px); overflow: hidden; border-right: 1px solid var(--line); cursor: ns-resize; touch-action: none; }
 #side img { width: 100%; height: 100%; object-fit: fill; display: block; pointer-events: none; }
+#side i { position: absolute; left: 0; width: 5px; background: var(--blue); pointer-events: none; }
+#note { position: absolute; top: 8px; left: 12px; color: var(--blue); font-size: 13px; pointer-events: none; display: none; }
+#spots { padding-left: 18px; margin: 6px 0 12px; }
+#spots li { margin: 2px 0; }
 #mark { position: absolute; left: 0; right: 0; height: 2px; background: var(--gold); pointer-events: none; }
 #cv { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
 #pane { position: relative; min-width: 0; min-height: 0; }
@@ -63,25 +67,35 @@ th { color: var(--dim); }
 </header>
 <section>
 <h2>What you see</h2>
-<p>Each picture is a cut straight through the closed roll. The thin lines are the sheets of papyrus, seen from their edge, wound around the core. Dark gaps are air, white spots are sand, stone or something else that is denser than papyrus. The band around some of the scrolls is the case it lay in during the scan.</p>
+<p>Each picture is a cut straight through the closed roll. The thin lines are the sheets of papyrus, seen from their edge, wound around the core. Dark gaps are air, white spots are sand, stone or something else that is denser than papyrus. The light band around some of the scrolls is the case they lay in during the scan.</p>
+<h2>Places to start</h2>
+<ul id="spots"><li><a href="#1542/145">PHerc. 1542, 7.3 cm</a>: clean circles round the core, with a bright body in it</li>
+<li><a href="#1212/158">PHerc. 1212, 7.9 cm</a>: crushed to a star</li>
+<li><a href="#0115/99">PHerc. 115, 5.0 cm</a>: the roll was pushed together here, so you look straight onto the weave of the papyrus</li>
+<li><a href="#0115/180">PHerc. 115, 9.1 cm</a>: a white vein, much denser than papyrus</li>
+<li><a href="#0802/160">PHerc. 802, 8.0 cm</a>: the sheets stand in waves and folds right across the roll</li>
+<li><a href="#0842/150">PHerc. 842, 7.5 cm</a>: pressed to a wedge</li>
+<li><a href="#0803/150">PHerc. 803, 7.5 cm</a>: white lumps at the edge, and the weave of the papyrus again</li>
+<li><a href="#0804/217">PHerc. 804, 10.9 cm</a>: the sheets lie across the roll, the biggest white lump sits at the edge</li>
+<li><a href="#1455/118">PHerc. 1455, 5.9 cm</a>: one dense mass with a crack through it</li></ul>
 <h2>The eight scrolls</h2>
 <div class="scroll"><table><thead><tr><th>Scroll</th><th>Height</th><th>Widest</th><th>Slices here</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
 <h2>How I made them</h2>
 <p>The team put the raw X-ray pictures of these scrolls online in December. I turned them into volumes with <a href="https://github.com/passhatk/scrollrebuild">scrollrebuild by passhatk</a>, 7.91 &micro;m a voxel. Forrest has rebuilt 115, 803, 842, 1455 and 1542 as well, his volumes at full size are in <a href="https://dl.ash2txt.org/community-uploads/forrest/volcomp/">his folder</a>. A slice here is a mean over 8 voxels, the large view over 4, one slice every 64 planes. Rings from the scanner are taken off with their mean over all angles.</p>
 <h2>Where it falls short</h2>
-<p>This is a look, not a finished reconstruction. In places the roll touches the edge of my volume, so a millimetre or two may be missing there. The light band with small round holes beside some of the rolls is the holder they were scanned in. Faint rings are left in places, and in the densest parts the sheets run into each other. The volumes themselves are 100 to 250 GB each and are not part of this release.</p>
+<p>This is a look, not a finished reconstruction. On about 630 of the 2,016 slices the roll touches the edge of my volume, so a millimetre or two may be missing there. The blue bars beside the long cut show where. The light band with small round holes beside some of the rolls is the holder they were scanned in. Faint rings are left in a few places, and in the densest parts the sheets run into each other. The volumes themselves are 100 to 250 GB each and are not part of this release.</p>
 </section>
 <footer><p class="dim">Pictures CC BY-NC 4.0, scan data from the <a href="https://scrollprize.org">Vesuvius Challenge</a>. <a href="https://github.com/AndreasHad04/tomos">Notes and scripts</a>. The scrolls I unrolled so far: <a href="https://andreashad04.github.io/voluta/">VOLUTA</a>.</p></footer>
 
 <div id="view" role="dialog" aria-label="one scroll">
 <div id="head"><b id="name"></b><span id="fact" class="dim wide"></span><span class="sp"></span><button class="k" id="prev" aria-label="scroll before">&larr;</button><button class="k" id="next" aria-label="next scroll">&rarr;</button><button class="k" id="minus" aria-label="smaller">&minus;</button><button class="k" id="plus" aria-label="larger">+</button><button class="k" id="link">copy link</button><button class="k" id="close">close</button></div>
 <div id="side"><img id="long" alt=""><div id="mark"></div></div>
-<div id="pane"><canvas id="cv"></canvas></div>
+<div id="pane"><canvas id="cv"></canvas><div id="note">the roll touches the edge of my volume here</div></div>
 <div id="foot"><button class="k" id="up" aria-label="one slice back">&uarr;</button><input type="range" id="one" min="0" value="0" aria-label="move through this scroll"><button class="k" id="down" aria-label="one slice on">&darr;</button><span id="say"></span></div>
 </div>
 
 <script>
-const D = [{"id":"0115","name":"PHerc. 115","n":212,"step":0.506,"height":"10.7","wide":"6.5","w":1024,"h":1024,"px":63.28,"z0":768,"more":""},{"id":"0802","name":"PHerc. 802","n":315,"step":0.506,"height":"15.9","wide":"6.5","w":960,"h":1024,"px":63.28,"z0":1152,"more":""},{"id":"0803","name":"PHerc. 803","n":292,"step":0.506,"height":"14.8","wide":"6.6","w":1001,"h":1024,"px":63.28,"z0":512,"more":""},{"id":"0804","name":"PHerc. 804","n":304,"step":0.506,"height":"15.4","wide":"6.7","w":1024,"h":1024,"px":63.28,"z0":512,"more":""},{"id":"0842","name":"PHerc. 842","n":168,"step":0.506,"height":"8.5","wide":"5.2","w":868,"h":876,"px":63.28,"z0":256,"more":"<a href=\"https://andreashad04.github.io/voluta-pherc0842/\">unrolled, with ink<\/a>"},{"id":"1212","name":"PHerc. 1212","n":332,"step":0.506,"height":"16.8","wide":"5.1","w":924,"h":1015,"px":63.28,"z0":1536,"more":""},{"id":"1455","name":"PHerc. 1455","n":226,"step":0.506,"height":"11.4","wide":"6.2","w":980,"h":1024,"px":63.28,"z0":896,"more":""},{"id":"1542","name":"PHerc. 1542","n":167,"step":0.506,"height":"8.4","wide":"6.3","w":992,"h":1024,"px":63.28,"z0":1536,"more":""}];
+const D = [{"id":"0115","name":"PHerc. 115","n":212,"step":0.506,"height":"10.7","wide":"6.5","w":1024,"h":1024,"px":63.28,"z0":768,"edge":[[12,70],[137,171]],"more":""},{"id":"0802","name":"PHerc. 802","n":315,"step":0.506,"height":"15.9","wide":"6.5","w":960,"h":1024,"px":63.28,"z0":1152,"edge":[[186,238],[264,287]],"more":""},{"id":"0803","name":"PHerc. 803","n":292,"step":0.506,"height":"14.8","wide":"6.6","w":1001,"h":1024,"px":63.28,"z0":512,"edge":[[22,70],[78,137],[142,169],[203,226],[244,291]],"more":""},{"id":"0804","name":"PHerc. 804","n":304,"step":0.506,"height":"15.4","wide":"6.7","w":1024,"h":1024,"px":63.28,"z0":512,"edge":[[54,138],[164,283]],"more":""},{"id":"0842","name":"PHerc. 842","n":168,"step":0.506,"height":"8.5","wide":"5.2","w":868,"h":876,"px":63.28,"z0":256,"edge":[],"more":"<a href=\"https://andreashad04.github.io/voluta-pherc0842/\">unrolled, with ink<\/a>"},{"id":"1212","name":"PHerc. 1212","n":332,"step":0.506,"height":"16.8","wide":"5.1","w":924,"h":1015,"px":63.28,"z0":1536,"edge":[],"more":""},{"id":"1455","name":"PHerc. 1455","n":226,"step":0.506,"height":"11.4","wide":"6.2","w":980,"h":1024,"px":63.28,"z0":896,"edge":[[40,52]],"more":""},{"id":"1542","name":"PHerc. 1542","n":167,"step":0.506,"height":"8.4","wide":"6.3","w":992,"h":1024,"px":63.28,"z0":1536,"edge":[[26,43],[61,75]],"more":""}];
 const COLS = 8, ROWS = 6, $ = id => document.getElementById(id);
 const comma = n => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ',');
 
@@ -134,13 +148,23 @@ function get(p, done) {
 // the fine pictures lie in a repository of their own, one site holds at most 1 GB
 const file = (i, n, d) => (d === 'b' ? `../tomos-large/${D[i].id}/` : `${D[i].id}/s/`) + String(n).padStart(4, '0') + (d === 'b' ? '.avif' : '.webp');
 function open(i, n) {
-  if (i !== cur) { zoom = 1; ox = oy = 0; $('long').src = `${D[i].id}/long.webp`; $('one').max = D[i].n - 1; }
+  if (i !== cur) { zoom = 1; ox = oy = 0; $('long').src = `${D[i].id}/long.webp`; $('one').max = D[i].n - 1; bars(D[i]); }
   cur = i;
   $('view').classList.add('on');
   document.body.style.overflow = 'hidden';
   $('name').textContent = D[i].name;
   $('fact').textContent = `${D[i].height} cm high, ${D[i].wide} cm at its widest`;
   go(n);
+}
+// blue bars beside the long cut: slices where the roll is wider than my volume
+function bars(s) {
+  for (const e of $('side').querySelectorAll('i')) e.remove();
+  for (const [a, b] of s.edge) {
+    const e = document.createElement('i');
+    e.style.top = a / s.n * 100 + '%';
+    e.style.height = (b - a + 1) / s.n * 100 + '%';
+    $('side').append(e);
+  }
 }
 function shut() {
   cur = -1;
@@ -154,6 +178,7 @@ function go(n) {
   $('one').value = k;
   $('mark').style.top = `calc(${(k + .5) / s.n * 100}% - 1px)`;
   $('say').textContent = `slice ${k + 1} of ${s.n}, ${(k * s.step / 10).toFixed(2)} cm from the first one, plane ${comma(s.z0 + k * 64)} of the volume`;
+  $('note').style.display = s.edge.some(([a, b]) => k >= a && k <= b) ? 'block' : 'none';
   history.replaceState(null, '', `#${s.id}/${k + 1}`);
   const i = cur, n0 = k;
   get(file(i, k, 's'), () => { if (i === cur && n0 === k) draw(); });
