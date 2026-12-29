@@ -35,14 +35,14 @@ It's good for picking a scroll, or a part of one, before anybody spends days on 
 - [PHerc. 804, 10.9 cm](https://andreashad04.github.io/tomos/#0804/217): the sheets lie across the roll, the biggest white lump sits at the edge
 - [PHerc. 1455, 5.9 cm](https://andreashad04.github.io/tomos/#1455/118): one dense mass with a crack through it
 
-What I saw in each scroll from end to end stands in [NOTES.md](NOTES.md).
+What each scroll looks like from end to end stands in [NOTES.md](NOTES.md).
 
 ## Where it falls short
 
 - It's a look and not a finished reconstruction.
 - A slice is a mean over 8 voxels (63 µm), the large view over 4 (32 µm). That shows sheets, gaps and cracks, but no ink.
 - On about 630 of the slices the roll touches the edge of my volume, so a millimetre or two may be missing there: PHerc. 115 on about 95 of 212 slices, PHerc. 802 on about 75 of 315 slices, PHerc. 803 on about 210 of 292 slices, PHerc. 804 on about 205 of 304 slices, PHerc. 1455 on about 15 of 226 slices, PHerc. 1542 on about 35 of 167 slices.
-- I picked 24 slices at random and looked at them large. On 5 the roll touches the edge of my volume, 1 is cut off in a straight line (the first four slices of PHerc. 1455 are) and 1 shows only the holder.
+- Of 24 slices picked at random, 5 touch the edge of my volume, 1 is cut off in a straight line (the first four slices of PHerc. 1455 are) and 1 shows only the holder.
 - Faint rings from the scanner are left in a few places. In the densest parts the sheets run into each other.
 - In the picture above the grey on the cut is the scan. The outside only has its shape from the scan, its colour is made up.
 - The volumes themselves are not part of this release.

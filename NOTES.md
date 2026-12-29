@@ -17,7 +17,7 @@ The width in the README is the longer side of the smallest box around the roll i
 
 Plane 0 is the first plane of my own volume. The team will make official volumes of these scrolls one day, and their planes will have other numbers.
 
-## What I saw
+## What each scroll looks like
 
 - **PHerc. 115:** the turns lie round the core in circles in the first 2 cm and again from about 7.5 cm on. Between them the roll is squashed along its length, so the sheets are folded over and lie across the scroll in packs, with cracks between them. Around 5 cm you look straight onto the weave of the papyrus. A white vein, much denser than papyrus, runs through the lower end between 8 and 10 cm.
 - **PHerc. 802:** between 3 and 5 cm the turns lie round the core in circles. From about 5 to 12 cm the roll is pushed together along its length, so the sheets stand in waves and folds right across it, and in many slices you look straight onto the weave of the papyrus. On one side the outer turns still run along the scroll in straight lines.
