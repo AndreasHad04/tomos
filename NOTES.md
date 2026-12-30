@@ -11,7 +11,7 @@
 | PHerc. 842 | 256 | 11,007 | 8.5 cm |
 | PHerc. 1212 | 1,536 | 22,783 | 16.8 cm |
 | PHerc. 1455 | 896 | 15,359 | 11.4 cm |
-| PHerc. 1542 | 1,536 | 12,223 | 8.4 cm |
+| PHerc. 1542 | 1,536 | 12,223 | 8.5 cm |
 
 The width in the README is the longer side of the smallest box around the roll in a slice. Only 2 in 100 slices are wider.
 

@@ -21,7 +21,7 @@ It's good for picking a scroll, or a part of one, before anybody spends days on 
 | [PHerc. 842](https://andreashad04.github.io/tomos/#0842) | 8.5 cm | 5.2 cm | 168 |
 | [PHerc. 1212](https://andreashad04.github.io/tomos/#1212) | 16.8 cm | 5.1 cm | 332 |
 | [PHerc. 1455](https://andreashad04.github.io/tomos/#1455) | 11.4 cm | 6.2 cm | 226 |
-| [PHerc. 1542](https://andreashad04.github.io/tomos/#1542) | 8.4 cm | 6.3 cm | 167 |
+| [PHerc. 1542](https://andreashad04.github.io/tomos/#1542) | 8.5 cm | 6.3 cm | 167 |
 
 ## Places to start
 
