@@ -2,13 +2,13 @@
 
 [![Eight scrolls, each with a quarter taken out](figures/poster.jpg)](https://andreashad04.github.io/tomos/)
 
-**[Walk through them here](https://andreashad04.github.io/tomos/)**, from end to end and without installing anything.
+**[Walk through them here](https://andreashad04.github.io/tomos/)**, from end to end.
 
 The same as a film: [4K](https://github.com/AndreasHad04/tomos/releases/download/v1.0/tomos_4k.mp4) and [HD](https://github.com/AndreasHad04/tomos/releases/download/v1.0/tomos_1080p.mp4).
 
-Of PHerc. 115, 802, 803, 804, 842, 1212, 1455 and 1542 the team has only put the raw X-ray pictures online. I rebuilt the volumes at 7.9 µm with [scrollrebuild](https://github.com/passhatk/scrollrebuild) by passhatk and cut each scroll every half millimetre. That makes 2,016 slices. Forrest has rebuilt most of them as well, his volumes at full size are in [his folder](https://dl.ash2txt.org/community-uploads/forrest/volcomp/).
+Of PHerc. 115, 802, 803, 804, 842, 1212, 1455 and 1542 the team has only put the raw X-ray pictures online. I rebuilt the volumes at 7.9 µm with [scrollrebuild](https://github.com/passhatk/scrollrebuild) by passhatk and cut each scroll every half millimetre. That makes 2,016 slices. Forrest has rebuilt all of them as well, his volumes at full size are in [his folder](https://dl.ash2txt.org/community-uploads/forrest/volcomp/).
 
-On the page all of them run at the same scale. Click one to see it large. The address keeps your place, so you can send a slice to somebody.
+On the page they all run at the same scale. Click one to see it large. The address keeps your place, so you can send a slice to somebody.
 
 It's good for picking a scroll, or a part of one, before anybody spends days on unrolling it: you see at once where the sheets run in clean circles and where the roll is one dense mass.
 
