@@ -2,7 +2,7 @@
 
 [![Eight scrolls, each with a quarter taken out](figures/poster.jpg)](https://andreashad04.github.io/tomos/)
 
-**[Walk through them here](https://andreashad04.github.io/tomos/)**, from end to end.
+**[Walk through them here](https://andreashad04.github.io/tomos/)**
 
 The same as a film: [4K](https://github.com/AndreasHad04/tomos/releases/download/v1.0/tomos_4k.mp4) and [HD](https://github.com/AndreasHad04/tomos/releases/download/v1.0/tomos_1080p.mp4).
 
@@ -35,14 +35,15 @@ It's good for picking a scroll, or a part of one, before anybody spends days on 
 - [PHerc. 804, 11.2 cm](https://andreashad04.github.io/tomos/#0804/222): the sheets lie across the roll, the biggest white lump sits at the edge
 - [PHerc. 1455, 5.9 cm](https://andreashad04.github.io/tomos/#1455/118): one dense mass with a crack through it
 
-What each scroll looks like from end to end stands in [NOTES.md](NOTES.md).
+What each scroll looks like along its height stands in [NOTES.md](NOTES.md).
 
 ## Where it falls short
 
 - None of the eight is a finished reconstruction.
-- A slice is a mean over 8 voxels (63 µm), the large view over 4 (32 µm). That shows sheets, gaps and cracks, but no ink.
+- A slice is a mean over 8 voxels (63 µm), the large view over 4 (32 µm). That shows sheets, gaps and cracks. I saw no ink on them.
 - On about 630 of the slices the roll touches the edge of my volume, so a millimetre or two may be missing there: PHerc. 115 on about 95 of 212 slices, PHerc. 802 on about 75 of 315 slices, PHerc. 803 on about 210 of 292 slices, PHerc. 804 on about 205 of 304 slices, PHerc. 1455 on about 15 of 226 slices, PHerc. 1542 on about 35 of 167 slices.
-- Of 24 slices picked at random, 5 touch the edge of my volume, 1 is cut off in a straight line (the first four slices of PHerc. 1455 are) and 1 shows only the holder.
+- Of 24 slices picked at random, 5 touch the edge of my volume, 1 is cut off in a straight line and 1 shows only the holder. The straight cuts are the first four slices of PHerc. 1455, the last two of PHerc. 115 and 1212 and the last three of PHerc. 802.
+- PHerc. 842 goes on where my volume ends, its last slice still shows the whole roll. On the other seven the last slice shows a last piece of papyrus.
 - Faint rings from the scanner are left in a few places. In the densest parts the sheets run into each other.
 - In the picture above the grey on the cut is the scan. The outside only has its shape from the scan, its colour is made up.
 - The volumes themselves are not part of this release.
@@ -57,7 +58,7 @@ python scripts/walk.py https://vesuvius-challenge-open-data.s3.amazonaws.com/PHe
 python -m http.server -d walk
 ```
 
-Level 5 reads .3 GB and is a quick look. Level 3 has the size of the slices here.
+Level 5 reads .3 GB and is a quick look. Level 3 has the size of the slices here. Add `--rings` to take rings of the scanner off. The marks at the edge and the link to passhatk's page are only on my page.
 
 ## More
 
