@@ -15,6 +15,8 @@
 
 The width in the README is the longer side of the smallest box around the roll in a slice. Only 2 in 100 slices are wider. Where the roll touches the edge of my volume it can be a millimetre or two wider than told.
 
+Four scrolls are cut off in a straight line at an end, by the mask of the volume: the first four slices of PHerc. 1455, the last two of PHerc. 115 and 1212 and the last three of PHerc. 802.
+
 Plane 0 is the first plane of my own volume. The team will make official volumes of these scrolls one day, and their planes will have other numbers.
 
 ## What each scroll looks like

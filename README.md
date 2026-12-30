@@ -35,14 +35,12 @@ It's good for picking a scroll, or a part of one, before anybody spends days on 
 - [PHerc. 804, 11.2 cm](https://andreashad04.github.io/tomos/#0804/222): the sheets lie across the roll, the biggest white lump sits at the edge
 - [PHerc. 1455, 5.9 cm](https://andreashad04.github.io/tomos/#1455/118): one dense mass with a crack through it
 
-What each scroll looks like along its height stands in [NOTES.md](NOTES.md).
-
 ## Where it falls short
 
 - None of the eight is a finished reconstruction.
 - A slice is a mean over 8 voxels (63 µm), the large view over 4 (32 µm). That shows sheets, gaps and cracks. I saw no ink on them.
-- On about 630 of the slices the roll touches the edge of my volume, so a millimetre or two may be missing there: PHerc. 115 on about 95 of 212 slices, PHerc. 802 on about 75 of 315 slices, PHerc. 803 on about 210 of 292 slices, PHerc. 804 on about 205 of 304 slices, PHerc. 1455 on about 15 of 226 slices, PHerc. 1542 on about 35 of 167 slices.
-- Of 24 slices picked at random, 5 touch the edge of my volume, 1 is cut off in a straight line and 1 shows only the holder. The straight cuts are the first four slices of PHerc. 1455, the last two of PHerc. 115 and 1212 and the last three of PHerc. 802.
+- On about 640 of the slices the roll touches the edge of my volume, so a millimetre or two may be missing there: PHerc. 115 on about 95 of 212 slices, PHerc. 802 on about 80 of 315 slices, PHerc. 803 on about 210 of 292 slices, PHerc. 804 on about 205 of 304 slices, PHerc. 1455 on about 15 of 226 slices, PHerc. 1542 on about 35 of 167 slices.
+- Of 24 slices picked at random, 5 touch the edge of my volume, 1 is cut off in a straight line and 1 shows only the holder.
 - PHerc. 842 goes on where my volume ends, its last slice still shows the whole roll. On the other seven the last slice shows a last piece of papyrus.
 - Faint rings from the scanner are left in a few places. In the densest parts the sheets run into each other.
 - In the picture above the grey on the cut is the scan. The outside only has its shape from the scan, its colour is made up.
@@ -50,7 +48,7 @@ What each scroll looks like along its height stands in [NOTES.md](NOTES.md).
 
 ## The same for other scrolls
 
-One command makes such a page for other scroll volumes too (Zarr with its smaller copies inside), from the data server or from your own disk:
+One command makes such a page for any scroll volume (Zarr with its smaller copies inside), online or on your own disk:
 
 ```
 pip install zarr fsspec aiohttp requests numpy scipy pillow
@@ -62,7 +60,7 @@ Level 5 reads .3 GB and is a quick look. Level 3 has the size of the slices here
 
 ## More
 
-- [NOTES.md](NOTES.md) tells how the slices were made and lists the planes of each scroll.
+- [NOTES.md](NOTES.md) tells how the slices were made, what each scroll looks like along its height and which planes the slices are.
 - The scrolls I unrolled so far are in [VOLUTA](https://andreashad04.github.io/voluta/).
 
 Scripts are MIT, everything else is CC BY-NC 4.0 like the scans it comes from. Thanks to the Vesuvius Challenge for the X-ray pictures and to passhatk for scrollrebuild.
