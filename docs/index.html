@@ -103,10 +103,13 @@ const comma = n => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ',');
 for (const [i, s] of D.entries()) {
   const t = document.createElement('button');
   t.className = 'tile';
-  t.innerHTML = `<i style="background-image:url(${s.id}/tile.webp)"></i><span><b>${s.name}</b><br><span class="dim" style="padding:0;background:none">${s.height} cm high, ${s.wide} cm wide</span></span>`;
+  t.innerHTML = `<i></i><span><b>${s.name}</b><br><span class="dim" style="padding:0;background:none">${s.height} cm high, ${s.wide} cm wide</span></span>`;
   t.onclick = () => open(i, Math.round(at / 1000 * (s.n - 1)));
   $('grid').append(t);
   s.tile = t.firstChild;
+  const m = new Image();
+  m.onload = () => s.tile.style.backgroundImage = `url(${m.src})`;
+  ask(m, s.id + '/tile.webp');
   const r = $('rows').insertRow();
   r.innerHTML = `<td><a href="#${s.id}">${s.name}</a></td><td>${s.height} cm</td><td>${s.wide} cm</td><td>${s.n}</td><td>${s.more || ''}</td>`;
 }
@@ -131,15 +134,21 @@ $('play').onclick = () => { run = !run; $('play').textContent = run ? 'stop' : '
 if (!run) $('play').textContent = 'play';
 
 // one scroll, large. the light picture comes first, the fine one when the hand rests
-let cur = -1, k = 0, zoom = 1, ox = 0, oy = 0, timer = 0;
+let cur = -1, k = 0, zoom = 1, ox = 0, oy = 0, timer = 0, late = 0;
 const cv = $('cv'), g = cv.getContext('2d'), store = new Map();
+// a picture that did not come is asked for again, later each time
+function ask(m, p, q = 0) {
+  m.want = p;
+  m.onerror = () => { if (q < 6) setTimeout(() => m.want === p && ask(m, p, q + 1), 300 * 2 ** q); else store.delete(p); };
+  m.src = q ? p + '?' + q : p;
+}
 function get(p, done) {
   let m = store.get(p);
   if (m) { store.delete(p); store.set(p, m); }
   else {
     m = new Image();
-    m.src = p;
     store.set(p, m);
+    ask(m, p);
     if (store.size > 90) store.delete(store.keys().next().value);
   }
   if (done) m.complete && m.naturalWidth ? done() : m.addEventListener('load', done, {once: true});
@@ -148,7 +157,15 @@ function get(p, done) {
 // the fine pictures lie in a repository of their own, one site holds at most 1 GB
 const file = (i, n, d) => (d === 'b' ? `../tomos-large/${D[i].id}/` : `${D[i].id}/s/`) + String(n).padStart(4, '0') + (d === 'b' ? '.avif' : '.webp');
 function open(i, n) {
-  if (i !== cur) { zoom = 1; ox = oy = 0; $('long').src = `${D[i].id}/long.webp`; $('one').max = D[i].n - 1; bars(D[i]); }
+  if (i !== cur) {
+    zoom = 1; ox = oy = 0;
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, cv.width, cv.height);
+    $('long').style.opacity = 0;
+    ask($('long'), D[i].id + '/long.webp');
+    $('one').max = D[i].n - 1;
+    bars(D[i]);
+  }
   cur = i;
   $('view').classList.add('on');
   document.body.style.overflow = 'hidden';
@@ -156,6 +173,7 @@ function open(i, n) {
   $('fact').textContent = `${D[i].height} cm high, ${D[i].wide} cm wide`;
   go(n);
 }
+$('long').onload = () => $('long').style.opacity = 1;
 // blue bars beside the long cut: slices where the roll is wider than my volume
 function bars(s) {
   for (const e of $('side').querySelectorAll('i')) e.remove();
@@ -181,6 +199,9 @@ function go(n) {
   $('note').style.display = s.edge.some(([a, b]) => k >= a && k <= b) ? 'block' : 'none';
   history.replaceState(null, '', `#${s.id}/${k + 1}`);
   const i = cur, n0 = k;
+  // the slice before this one fades when the new one is late
+  clearTimeout(late);
+  late = setTimeout(() => cv.style.opacity = .25, 250);
   get(file(i, k, 's'), () => { if (i === cur && n0 === k) draw(); });
   for (const q of [1, -1, 2, -2, 3]) if (k + q >= 0 && k + q < s.n) get(file(i, k + q, 's'));
   clearTimeout(timer);
@@ -191,6 +212,8 @@ function draw() {
   if (cv.width !== Math.round(W * r) || cv.height !== Math.round(H * r)) { cv.width = Math.round(W * r); cv.height = Math.round(H * r); }
   const b = store.get(file(cur, k, 'b')), l = store.get(file(cur, k, 's')), m = b && b.complete && b.naturalWidth ? b : l;
   if (!m || !m.complete || !m.naturalWidth) return;
+  clearTimeout(late);
+  cv.style.opacity = 1;
   const f = Math.min(W / s.w, H / s.h) * zoom;
   const lx = Math.max(0, (s.w * f - W) / 2), ly = Math.max(0, (s.h * f - H) / 2);
   ox = Math.max(-lx, Math.min(lx, ox));
