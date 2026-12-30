@@ -27,12 +27,12 @@ It's good for picking a scroll, or a part of one, before anybody spends days on 
 
 - [PHerc. 1542, 7.3 cm](https://andreashad04.github.io/tomos/#1542/145): clean circles round the core, with a bright body in it
 - [PHerc. 1212, 7.9 cm](https://andreashad04.github.io/tomos/#1212/158): crushed to a star
-- [PHerc. 115, 5.0 cm](https://andreashad04.github.io/tomos/#0115/99): the roll was pushed together here, so you look straight onto the weave of the papyrus
+- [PHerc. 115, 5.0 cm](https://andreashad04.github.io/tomos/#0115/99): the sheets lie across the roll here, so you look straight onto the weave of the papyrus
 - [PHerc. 115, 9.1 cm](https://andreashad04.github.io/tomos/#0115/180): a white vein, much denser than papyrus
 - [PHerc. 802, 8.0 cm](https://andreashad04.github.io/tomos/#0802/160): the sheets stand in waves and folds right across the roll
 - [PHerc. 842, 7.5 cm](https://andreashad04.github.io/tomos/#0842/150): pressed to a wedge
 - [PHerc. 803, 7.5 cm](https://andreashad04.github.io/tomos/#0803/150): white lumps at the edge, and the weave of the papyrus again
-- [PHerc. 804, 10.9 cm](https://andreashad04.github.io/tomos/#0804/217): the sheets lie across the roll, the biggest white lump sits at the edge
+- [PHerc. 804, 11.2 cm](https://andreashad04.github.io/tomos/#0804/222): the sheets lie across the roll, the biggest white lump sits at the edge
 - [PHerc. 1455, 5.9 cm](https://andreashad04.github.io/tomos/#1455/118): one dense mass with a crack through it
 
 What each scroll looks like from end to end stands in [NOTES.md](NOTES.md).
