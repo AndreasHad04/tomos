@@ -47,9 +47,9 @@ What each scroll looks like from end to end stands in [NOTES.md](NOTES.md).
 - In the picture above the grey on the cut is the scan. The outside only has its shape from the scan, its colour is made up.
 - The volumes themselves are not part of this release.
 
-## The same for any scroll
+## The same for other scrolls
 
-One command makes such a page for any scroll volume, from the data server or from your own disk:
+One command makes such a page for other scroll volumes too (Zarr with its smaller copies inside), from the data server or from your own disk:
 
 ```
 pip install zarr fsspec aiohttp requests numpy scipy pillow
